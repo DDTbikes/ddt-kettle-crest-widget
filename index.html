@@ -478,6 +478,13 @@
             margin: 12px 0 4px;
         }
 
+        /* Trailforks widget iframe fix — iframeResizer collapses height */
+        #ddt-tour .TrailforksWidgetTrail iframe,
+        #ddt-tour .TrailforksWidgetRidelog iframe {
+            min-height: 350px !important;
+            width: 100%;
+        }
+
         /* Responsive */
         @media (min-width: 768px) {
             #ddt-tour .ddt-tab-content { padding-left: 36px; padding-right: 36px; }
