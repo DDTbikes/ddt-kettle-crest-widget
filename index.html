@@ -797,14 +797,20 @@ var script = document.createElement("script"); script.setAttribute("src", "https
     observer.observe(root, { childList: true, subtree: true, attributes: true });
 
     // Valet booking: send to parent page so popup covers full site
+    // Falls back to direct link if not in an iframe
+    var inIframe = (window !== window.parent);
     root.querySelectorAll('.valet-embed').forEach(function(link) {
         link.addEventListener('click', function(e) {
             e.preventDefault();
-            window.parent.postMessage({
-                ddt_valet: true,
-                href: link.getAttribute('href'),
-                experienceId: link.getAttribute('data-experience-id')
-            }, '*');
+            if (inIframe) {
+                window.parent.postMessage({
+                    ddt_valet: true,
+                    href: link.getAttribute('href'),
+                    experienceId: link.getAttribute('data-experience-id')
+                }, '*');
+            } else {
+                window.open(link.getAttribute('href'), '_blank');
+            }
         });
     });
 })();
