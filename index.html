@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kettle Crest 4-Day MTB Tour</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+        body { margin: 0; padding: 0; background: transparent; }
+
+        #ddt-tour * { box-sizing: border-box; }
+
+        #ddt-tour {
+            font-family: 'Lora', Georgia, serif;
+            max-width: 640px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+            overflow: hidden;
+            color: #2c2c2c;
+            line-height: 1.5;
+        }
+
+        /* Tab Bar */
+        #ddt-tour .ddt-tab-bar {
+            display: flex;
+            gap: 4px;
+            padding: 12px 16px 0;
+            background: #fafafa;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        #ddt-tour .ddt-tab-btn {
+            flex: 1;
+            padding: 10px 16px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #888;
+            border-radius: 8px 8px 0 0;
+            transition: color 0.2s, background 0.2s;
+            text-align: center;
+            position: relative;
+            line-height: 1.4;
+        }
+
+        #ddt-tour .ddt-tab-btn:hover {
+            color: rgb(204, 108, 29);
+            background: rgba(204, 108, 29, 0.05);
+        }
+
+        #ddt-tour .ddt-tab-btn.ddt-active {
+            color: rgb(204, 108, 29) !important;
+            background: #fff !important;
+            border: 1px solid #e8e8e8;
+            border-bottom: 2px solid #fff;
+            margin-bottom: -1px;
+            font-weight: 700;
+        }
+
+        /* Headings */
+        #ddt-tour h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: rgb(88, 55, 140);
+            margin: 0 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(88, 55, 140, 0.15);
+            line-height: 1.3;
+        }
+
+        #ddt-tour h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: #444;
+            margin: 0 0 16px;
+            line-height: 1.3;
+        }
+
+        /* H2 Row with pills */
+        #ddt-tour .ddt-h2-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 0 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(88, 55, 140, 0.15);
+            gap: 12px;
+        }
+
+        #ddt-tour .ddt-h2-row h2 {
+            margin: 0;
+            padding: 0;
+            border: none;
+        }
+
+        #ddt-tour .ddt-h2-pills {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        #ddt-tour .ddt-h2-pill {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 14px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        #ddt-tour .ddt-h2-pill.ddt-orange {
+            background: rgb(204, 108, 29);
+            color: #fff;
+        }
+
+        #ddt-tour .ddt-h2-pill.ddt-muted {
+            background: rgba(88, 55, 140, 0.1);
+            color: rgb(88, 55, 140);
+        }
+
+        #ddt-tour .ddt-h2-pill i {
+            font-size: 11px;
+        }
+
+        /* Tab Content */
+        #ddt-tour .ddt-tab-content {
+            display: none;
+            padding: 28px;
+        }
+
+        #ddt-tour .ddt-tab-content.ddt-active {
+            display: block;
+        }
+
+        #ddt-tour .ddt-tab-content p {
+            line-height: 1.72;
+            margin-bottom: 14px;
+            font-size: 15.5px;
+        }
+
+        /* Info Blocks */
+        #ddt-tour .ddt-info-blocks {
+            display: flex;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        #ddt-tour .ddt-info-block {
+            flex: 1;
+            border-radius: 10px;
+            padding: 16px 18px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13.5px;
+            line-height: 1.5;
+        }
+
+        #ddt-tour .ddt-info-block-left {
+            background: rgb(88, 55, 140);
+            color: #fff;
+        }
+
+        #ddt-tour .ddt-info-block-right {
+            background: rgba(88, 55, 140, 0.12);
+            color: #2c2c2c;
+        }
+
+        #ddt-tour .ddt-ib-row {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 6px;
+            font-size: 13px;
+        }
+
+        #ddt-tour .ddt-ib-row i {
+            width: 16px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        #ddt-tour .ddt-info-block-left .ddt-ib-row i {
+            color: rgba(255,255,255,0.7);
+        }
+
+        #ddt-tour .ddt-info-block-right .ddt-ib-row i {
+            color: rgb(88, 55, 140);
+        }
+
+        #ddt-tour .ddt-ib-row b {
+            font-weight: 600;
+        }
+
+        #ddt-tour .ddt-book-now-row {
+            text-align: right;
+            margin-top: -4px;
+            margin-bottom: 8px;
+        }
+
+        #ddt-tour .ddt-book-now-btn {
+            display: inline-block;
+            background: rgb(204, 108, 29);
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 10px 24px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        #ddt-tour .ddt-book-now-btn:hover {
+            background: rgb(224, 128, 39);
+        }
+
+        /* Callout */
+        #ddt-tour .ddt-callout {
+            background: #f9f9f6;
+            border-left: 3px solid rgb(88, 55, 140);
+            padding: 12px 16px;
+            border-radius: 0 8px 8px 0;
+            font-size: 14px;
+            color: #555;
+            margin: 16px 0;
+        }
+
+        #ddt-tour .ddt-callout b {
+            color: rgb(88, 55, 140);
+        }
+
+        /* Accordion */
+        #ddt-tour details {
+            border-bottom: 1px solid #eee;
+            margin-bottom: 8px;
+        }
+
+        #ddt-tour details summary {
+            list-style: none;
+            position: relative;
+            padding: 14px 16px 14px 40px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        #ddt-tour details summary:hover {
+            background: rgba(204, 108, 29, 0.04);
+        }
+
+        #ddt-tour details summary::-webkit-details-marker { display: none; }
+        #ddt-tour details summary::marker { display: none; content: ''; }
+
+        #ddt-tour details summary::before {
+            content: '';
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            width: 8px;
+            height: 8px;
+            border-right: 2px solid rgb(204, 108, 29);
+            border-bottom: 2px solid rgb(204, 108, 29);
+            transform: translateY(-50%) rotate(-45deg);
+            transition: transform 0.3s ease;
+        }
+
+        #ddt-tour details[open] summary::before {
+            transform: translateY(-65%) rotate(45deg);
+        }
+
+        #ddt-tour details summary b {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        #ddt-tour .ddt-day-body {
+            padding: 0 16px 16px;
+        }
+
+        #ddt-tour .ddt-time-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgb(204, 108, 29);
+            margin: 18px 0 8px;
+            display: block;
+        }
+
+        #ddt-tour .ddt-stats-line {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            color: #666;
+            background: #f8f8f8;
+            padding: 8px 14px;
+            border-radius: 6px;
+            margin-top: 12px;
+            display: inline-block;
+        }
+
+        /* Price Cards */
+        #ddt-tour .ddt-price-card {
+            border-left: 3px solid rgb(204, 108, 29);
+            background: #fafafa;
+            border-radius: 0 8px 8px 0;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+        }
+
+        #ddt-tour .ddt-price-main {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        #ddt-tour .ddt-price-main i {
+            color: rgb(204, 108, 29);
+            width: 20px;
+        }
+
+        #ddt-tour .ddt-price-tag {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            color: rgb(204, 108, 29);
+        }
+
+        #ddt-tour .ddt-price-sub {
+            font-size: 13.5px;
+            color: #888;
+            margin-top: 6px;
+            padding-left: 28px;
+        }
+
+        /* Date Pills */
+        #ddt-tour .ddt-date-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            list-style: none;
+            padding: 0;
+            margin: 16px 0;
+        }
+
+        #ddt-tour .ddt-date-pill {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 24px;
+            background: rgba(88, 55, 140, 0.08);
+            color: rgb(88, 55, 140);
+            border: 1px solid rgba(88, 55, 140, 0.15);
+        }
+
+        #ddt-tour .ddt-date-group {
+            margin-bottom: 12px;
+        }
+
+        #ddt-tour .ddt-date-month {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #999;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        #ddt-tour .ddt-date-group .ddt-date-list {
+            margin: 0;
+        }
+
+        #ddt-tour .ddt-month-jun {
+            background: rgba(50, 130, 180, 0.08);
+            color: rgb(40, 110, 160);
+            border-color: rgba(50, 130, 180, 0.18);
+        }
+
+        #ddt-tour .ddt-month-sep {
+            background: rgba(120, 80, 40, 0.08);
+            color: rgb(110, 70, 35);
+            border-color: rgba(120, 80, 40, 0.18);
+        }
+
+        /* Includes text */
+        #ddt-tour .ddt-includes-card {
+            background: rgba(88, 55, 140, 0.03);
+            border-left: 3px solid rgb(88, 55, 140);
+            border-radius: 0 10px 10px 0;
+            padding: 18px 22px;
+            margin: 20px 0 12px;
+        }
+
+        #ddt-tour .ddt-includes-card h3 {
+            margin: 0 0 12px;
+            color: rgb(88, 55, 140);
+        }
+
+        #ddt-tour .ddt-includes-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        #ddt-tour .ddt-includes-list li {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: rgba(88, 55, 140, 0.1);
+            color: rgb(88, 55, 140);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        #ddt-tour .ddt-includes-list li i {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        #ddt-tour .ddt-private-card {
+            background: #fafafa;
+            border-left: 3px solid rgb(204, 108, 29);
+            border-radius: 0 10px 10px 0;
+            padding: 14px 18px;
+            margin: 12px 0;
+            font-size: 14px;
+            color: #555;
+        }
+
+        #ddt-tour .ddt-private-card a {
+            color: rgb(204, 108, 29);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        #ddt-tour .ddt-private-card a:hover {
+            text-decoration: underline;
+        }
+
+        #ddt-tour .ddt-includes-text {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            margin: 12px 0 4px;
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            #ddt-tour .ddt-tab-content { padding-left: 36px; padding-right: 36px; }
+        }
+
+        @media (max-width: 600px) {
+            #ddt-tour .ddt-tab-btn { font-size: 11px; padding: 8px; }
+            #ddt-tour .ddt-tab-content { padding: 20px 14px; }
+            #ddt-tour .ddt-info-blocks { flex-direction: column; }
+            #ddt-tour .ddt-h2-row { flex-wrap: wrap; }
+            #ddt-tour .ddt-h2-pills { gap: 6px; }
+            #ddt-tour .ddt-h2-pill { font-size: 11px; padding: 4px 10px; }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div id="ddt-tour">
+
+    <!-- Tabs -->
+    <div class="ddt-tab-bar">
+        <button data-tab="ddt-overview" class="ddt-tab-btn ddt-active">Overview</button>
+        <button data-tab="ddt-itinerary" class="ddt-tab-btn">Itinerary</button>
+        <button data-tab="ddt-price-dates" class="ddt-tab-btn">Price &amp; Dates</button>
+    </div>
+
+    <!-- Tab Content: Overview -->
+    <div id="ddt-overview" class="ddt-tab-content ddt-active">
+        <div class="ddt-h2-row">
+            <h2>Overview</h2>
+            <div class="ddt-h2-pills">
+                <span class="ddt-h2-pill ddt-orange"><i class="fa-solid fa-tag"></i> $1,450</span>
+                <span class="ddt-h2-pill ddt-muted"><i class="fa-solid fa-location-dot"></i> Republic, WA</span>
+                <span class="ddt-h2-pill ddt-muted"><i class="fa-solid fa-calendar-days"></i> 4 Days</span>
+            </div>
+        </div>
+        <p>
+            Welcome to the <b>Kettle Crest Trail</b> — one of the Pacific Northwest's best-kept secrets for <b>backcountry mountain biking</b>. Stretching across the remote highlands of northeastern Washington, the Kettle Crest offers over 40 miles of ridgeline singletrack with sweeping views, wildflower meadows, and rugged alpine terrain. This is a true <b>wilderness MTB adventure</b> for riders who crave big miles, big climbs, and solitude.
+        </p>
+        <p>
+            This <b>4-day guided mountain bike tour</b> explores the best of the Kettle Crest and surrounding trail systems. Based out of <b>Republic, WA</b>, each day features a signature ride — from the classic <b>Gibraltar Trail</b> to the epic shuttle descent of <b>Taylor Ridge</b>, the remote <b>Jungle Hill</b>, and the high-alpine <b>Midnight Ridge</b>. Choose camping under the stars or comfortable hotel lodging in town. Either way, you'll experience world-class riding with expert guides in one of Washington's most spectacular landscapes.
+        </p>
+
+        <div class="ddt-info-blocks">
+            <div class="ddt-info-block ddt-info-block-left">
+                <div class="ddt-ib-row"><i class="fa-solid fa-clock"></i> <span><b>Duration:</b> 4 Days</span></div>
+                <div class="ddt-ib-row"><i class="fa-solid fa-gauge"></i> <span><b>Technical Level:</b> Int/Adv</span></div>
+                <div class="ddt-ib-row"><i class="fa-solid fa-heart-pulse"></i> <span><b>Base Fitness Level:</b> 8 / 10</span></div>
+                <div class="ddt-ib-row"><i class="fa-solid fa-campground"></i> <span><b>Tour Style:</b> Camping or Hotels</span></div>
+                <div class="ddt-ib-row"><i class="fa-solid fa-users"></i> <span><b>Min. Group Size:</b> 2</span></div>
+            </div>
+            <div class="ddt-info-block ddt-info-block-right">
+                <div class="ddt-ib-row"><i class="fa-solid fa-plane-arrival"></i> <span><b>Fly In:</b> Spokane, WA</span></div>
+                <div class="ddt-ib-row"><i class="fa-solid fa-sun"></i> <span><b>Season:</b> June – October</span></div>
+                <div class="ddt-ib-row"><i class="fa-solid fa-bicycle"></i> <span><b>Rental Bikes:</b> Salsa Blackthorn ($85/day)</span></div>
+                <div class="ddt-ib-row"><i class="fa-solid fa-mountain"></i> <span><b>Elevation:</b> 3,300 – 6,500'</span></div>
+            </div>
+        </div>
+        <div class="ddt-callout">
+            <b>Note:</b> This tour is designed for intermediate to advanced riders with strong fitness. Big days in the saddle at elevation require solid endurance and comfort on technical singletrack.
+        </div>
+
+        <div class="ddt-book-now-row">
+            <a class="ddt-book-now-btn valet-embed" href="https://valet.rentals/experiences/08efd68a-4db7-4ef1-ba65-74e114acbc9e" data-valet-type="experience" data-experience-id="08efd68a-4db7-4ef1-ba65-74e114acbc9e">Book Now</a>
+        </div>
+    </div>
+
+    <!-- Tab Content: Itinerary -->
+    <div id="ddt-itinerary" class="ddt-tab-content">
+        <h2>Itinerary</h2>
+
+        <details open>
+            <summary>
+                <b>Day 1: Gibraltar Trail</b>
+            </summary>
+            <div class="ddt-day-body">
+                <p>
+                    We kick off the tour with a ride on the <b>Gibraltar Trail</b>, a Kettle Crest classic. Starting from the trailhead outside Republic, we'll climb through open pine forest and wildflower meadows to reach the ridgeline, where panoramic views stretch across the Okanogan Highlands. The descent rewards with fast, flowing singletrack that winds through aspen groves and granite outcrops. A perfect warm-up day to find your legs at elevation.
+                </p>
+                <span class="ddt-stats-line">11.8 mi &nbsp;&middot;&nbsp; &plusmn;2,500' elev.</span>
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <b>Day 2: Taylor Ridge</b>
+            </summary>
+            <div class="ddt-day-body">
+                <p>
+                    The big day. We shuttle to the top of <b>Taylor Ridge</b> for one of the longest descents in the Kettle Range. From the high point at over 6,400', you'll ride a massive descent through alpine meadows, old-growth forest, and rocky technical sections. With nearly 5,400 feet of descending and almost 2,700 feet of climbing, this is the kind of ride that defines a trip — remote, raw, and absolutely unforgettable.
+                </p>
+                <span class="ddt-stats-line">18.6 mi &nbsp;&middot;&nbsp; +2,699 / -5,362' elev. (shuttle)</span>
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <b>Day 3: Jungle Hill</b>
+            </summary>
+            <div class="ddt-day-body">
+                <p>
+                    Day three takes us to <b>Jungle Hill</b>, a backcountry gem deep in the Kettle Crest system. The climb is steady and rewarding, passing through dense forest and opening up to expansive ridgeline views. The descent is a highlight — nearly 4,800 feet of varied terrain from alpine meadows to tight, wooded singletrack. You'll feel the remoteness out here, with nothing but mountains and sky in every direction.
+                </p>
+                <span class="ddt-stats-line">14 mi &nbsp;&middot;&nbsp; +2,600 / -4,800' elev.</span>
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <b>Day 4: Midnight Ridge</b>
+            </summary>
+            <div class="ddt-day-body">
+                <p>
+                    We close out the tour on <b>Midnight Ridge</b>, a stunning high-alpine ride along the spine of the Kettle Range. The trail rolls along the ridgeline with sweeping views in every direction before dropping into a satisfying descent back toward Republic. It's the perfect finale — one last big effort, one last incredible descent, and a lifetime of memories from four days in Washington's hidden mountain bike paradise.
+                </p>
+                <span class="ddt-stats-line">11 mi &nbsp;&middot;&nbsp; &plusmn;2,500' elev.</span>
+            </div>
+        </details>
+
+        <div class="ddt-book-now-row">
+            <a class="ddt-book-now-btn valet-embed" href="https://valet.rentals/experiences/08efd68a-4db7-4ef1-ba65-74e114acbc9e" data-valet-type="experience" data-experience-id="08efd68a-4db7-4ef1-ba65-74e114acbc9e">Book Now</a>
+        </div>
+    </div>
+
+    <!-- Tab Content: Price & Dates -->
+    <div id="ddt-price-dates" class="ddt-tab-content">
+        <h2>Price &amp; Dates</h2>
+
+        <h3>Pricing</h3>
+
+        <div class="ddt-price-card">
+            <div class="ddt-price-main"><i class="fa-solid fa-campground"></i>&nbsp;&nbsp;Camping Tour: <span class="ddt-price-tag">$1,450/person</span></div>
+            <div class="ddt-price-sub">Gear rental available: +$150</div>
+        </div>
+
+        <div class="ddt-price-card">
+            <div class="ddt-price-main"><i class="fa-solid fa-hotel"></i>&nbsp;&nbsp;Hotel Tour: <span class="ddt-price-tag">$2,900/person</span></div>
+            <div class="ddt-price-sub">Single occupancy room: +$450</div>
+        </div>
+
+        <div class="ddt-price-card">
+            <div class="ddt-price-main"><i class="fa-solid fa-bicycle"></i>&nbsp;&nbsp;Rental Bike: $85/day</div>
+            <div class="ddt-price-sub">Deposit to book: $500</div>
+        </div>
+
+        <h3 style="margin-top: 28px;">What's Included</h3>
+
+        <div class="ddt-includes-card">
+            <ul class="ddt-includes-list">
+                <li><i class="fa-solid fa-bed"></i> Lodging</li>
+                <li><i class="fa-solid fa-utensils"></i> Meals</li>
+                <li><i class="fa-solid fa-van-shuttle"></i> Transportation</li>
+                <li><i class="fa-solid fa-shirt"></i> DDT T-Shirt</li>
+                <li><i class="fa-solid fa-bottle-water"></i> DDT Water Bottle</li>
+            </ul>
+        </div>
+
+        <h3 style="margin-top: 28px;">2026 Dates</h3>
+
+        <div class="ddt-date-group">
+            <span class="ddt-date-month">June</span>
+            <ul class="ddt-date-list">
+                <li class="ddt-date-pill ddt-month-jun">June 25–28</li>
+            </ul>
+        </div>
+        <div class="ddt-date-group">
+            <span class="ddt-date-month">September</span>
+            <ul class="ddt-date-list">
+                <li class="ddt-date-pill ddt-month-sep">Sept 17–20</li>
+            </ul>
+        </div>
+
+        <div class="ddt-book-now-row">
+            <a class="ddt-book-now-btn valet-embed" href="https://valet.rentals/experiences/08efd68a-4db7-4ef1-ba65-74e114acbc9e" data-valet-type="experience" data-experience-id="08efd68a-4db7-4ef1-ba65-74e114acbc9e">Book Now</a>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    var root = document.getElementById('ddt-tour');
+    if (!root) return;
+
+    var tabs = root.querySelectorAll('.ddt-tab-btn');
+    var panels = root.querySelectorAll('.ddt-tab-content');
+
+    function switchTab(e) {
+        var btn = e.currentTarget;
+        var target = btn.getAttribute('data-tab');
+        if (!target) return;
+
+        for (var i = 0; i < tabs.length; i++) {
+            tabs[i].classList.remove('ddt-active');
+        }
+        for (var j = 0; j < panels.length; j++) {
+            panels[j].classList.remove('ddt-active');
+        }
+
+        btn.classList.add('ddt-active');
+        var panel = root.querySelector('#' + target);
+        if (panel) panel.classList.add('ddt-active');
+    }
+
+    for (var i = 0; i < tabs.length; i++) {
+        tabs[i].addEventListener('click', switchTab);
+    }
+
+    // Accordion: only one day open at a time
+    var details = root.querySelectorAll('details');
+    details.forEach(function(d) {
+        d.addEventListener('toggle', function() {
+            if (d.open) {
+                details.forEach(function(other) {
+                    if (other !== d) other.removeAttribute('open');
+                });
+            }
+            notifyHeight();
+        });
+    });
+
+    // Auto-resize: send height to parent iframe
+    function notifyHeight() {
+        var h = document.body.scrollHeight + 32;
+        window.parent.postMessage({ ddt_height: h }, '*');
+    }
+    notifyHeight();
+    window.addEventListener('resize', notifyHeight);
+    if (document.fonts) {
+        document.fonts.ready.then(notifyHeight);
+    }
+    setTimeout(notifyHeight, 500);
+    setTimeout(notifyHeight, 1500);
+    var observer = new MutationObserver(notifyHeight);
+    observer.observe(root, { childList: true, subtree: true, attributes: true });
+
+    // Valet booking: send to parent page so popup covers full site
+    root.querySelectorAll('.valet-embed').forEach(function(link) {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.parent.postMessage({
+                ddt_valet: true,
+                href: link.getAttribute('href'),
+                experienceId: link.getAttribute('data-experience-id')
+            }, '*');
+        });
+    });
+})();
+</script>
+
+</body>
+</html>
